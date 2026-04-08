@@ -3,6 +3,7 @@
 ## Overview
 
 pnpm workspace monorepo using TypeScript. Each package manages its own dependencies.
+Also includes a standalone Python Streamlit application: **AutoML Assistant**.
 
 ## Stack
 
@@ -15,6 +16,37 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - **Validation**: Zod (`zod/v4`), `drizzle-zod`
 - **API codegen**: Orval (from OpenAPI spec)
 - **Build**: esbuild (CJS bundle)
+
+## AutoML Assistant (Python/Streamlit)
+
+A standalone Streamlit web app for automated machine learning.
+
+- **Location**: `artifacts/automl-assistant/`
+- **Entry point**: `artifacts/automl-assistant/app.py`
+- **Port**: 5000
+- **Python version**: 3.11
+- **Workflow**: "AutoML Assistant"
+- **Run command**: `cd artifacts/automl-assistant && python3.11 -m streamlit run app.py --server.port 5000 --server.headless true --server.enableCORS false --server.enableXsrfProtection false`
+
+### Key Python Dependencies
+- streamlit — web UI
+- pandas, numpy — data manipulation
+- scikit-learn — ML models and preprocessing
+- xgboost, lightgbm — gradient boosting models
+- pycaret — AutoML wrapper
+- shap — model explainability
+- plotly — interactive charts
+- matplotlib, seaborn — static charts
+- joblib — model serialization
+
+### Features
+1. **Data Overview** — upload CSV, view stats, distributions, missing values
+2. **Preprocessing** — imputation, encoding, feature engineering (interaction terms, log transforms)
+3. **Model Training** — trains 5-7 models with CV, compares performance
+4. **Hyperparameter Tuning** — GridSearchCV on best model
+5. **Performance Metrics** — accuracy/F1 (classification), R²/RMSE/MAE (regression), confusion matrix, pred vs actual plot
+6. **SHAP Explanations** — feature importance and SHAP bar charts
+7. **Predictions** — manual input or batch CSV upload + model export (.pkl)
 
 ## Key Commands
 
